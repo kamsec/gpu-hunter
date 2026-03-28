@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- tego tu nei bylo, dodalem przy debugowaniu FUOC -->
+    <!-- <link rel="stylesheet" href="./src/index.css"> -->
+
+    <link rel="icon" type="image/svg+xml" href="/favicon-64x64.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPU-HUNTER</title>
+
+    <!-- <script>
+      document.documentElement.classList.add('darkmode');
+      // Do this before the body gets parsed
+      if (localStorage.getItem('darkmode') === '1') {
+        document.documentElement.classList.add('darkmode');
+      }
+    </script>
+    <style>
+      .darkmode body { background: #222; }
+      .darkmode .light-only { display: none; }
+      html:not(.darkmode) .dark-only { display: none; }
+    </style> -->
+    <!-- TODO couldnt find better solution -->
+    <style>
+      body { background-color: black;}
+    </style>
+    <!-- https://tailwindcss.com/docs/dark-mode#toggling-dark-mode-manually -->
+    <!-- <script>
+      document.documentElement.classList.add('bg-primary')
+      // if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      //   document.documentElement.classList.add('dark')
+      // } else {
+      //   document.documentElement.classList.remove('dark')
+      // }
+    </script> -->
+
+  </head>
+  <body>
+    <!-- <script>
+      // const selectedTheme = localStorage.getItem('selected-theme')
+      // document.body.style.backgroundColor = "black";
+    </script> -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

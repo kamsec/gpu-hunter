@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  frontend-prod:
+    container_name: frontend-prod
+    depends_on:
+      - backend-prod
+    image: kamsec/gpu-hunter:frontend-prod
+    build:
+      context: frontend/
+      target: prod
+    env_file: .env.prod
+    ports:
+      - '${HOST_IP}:${HOST_FRONTEND_PORT}:${FRONTEND_PORT}'
+      - '${HOST_IP}:${HOST_BACKEND_PORT}:${BACKEND_PORT}'
+      - '${HOST_IP}:443:443'
+      - '${HOST_IP}:8443:8443'
+    volumes:
+      - /etc/ssl/gpu-hunter:/etc/ssl/gpu-hunter
+  postgres-prod:
+    container_name: postgres-prod
+    image: postgres:alpine3.16
+    env_file: .env.prod
+    volumes:
+      - ${WORKSPACE_FOLDER}/postgres/:/home/postgres
+      - postgres_data:/var/lib/postgresql/data
+  backend-prod:
+    container_name: backend-prod
+    depends_on:
+      - postgres-prod
+    image: kamsec/gpu-hunter:backend-prod
+    build:
+      context: backend/
+      target: prod
+    env_file: .env.prod
+    command: sh entrypoint.sh
+    volumes:
+      - ${WORKSPACE_FOLDER}/initial-data.json:/backend/backend/fixtures/initial-data.json
+  scrapper-prod:  # on prod this is a cron job, don't start it with docker-compose up
+    container_name: scrapper-prod
+    image: kamsec/gpu-hunter:scrapper-prod
+    build:
+      context: scrapper/
+      target: prod
+    depends_on:
+      - postgres-prod
+    env_file: .env.prod
+    command: python main.py
+    volumes:
+      - ${WORKSPACE_FOLDER}/initial-data.json:/scrapper/initial-data.json
+      - scrapper_logs:/scrapper/logs
+      - scrapper_data:/scrapper/data
+  price-bot-prod:  # run together with docker-compose up, but notification broadcast triggered by scrapper
+    container_name: price-bot-prod
+    image: kamsec/gpu-hunter:price-bot-prod
+    build:
+      context: price-bot/
+      target: prod
+    depends_on:
+      - postgres-prod
+    env_file: .env.prod
+    command: python bot.py
+    volumes:
+      - ${WORKSPACE_FOLDER}/initial-data.json:/price-bot/initial-data.json
+      - price_bot_logs:/price-bot/logs
+
+volumes:
+  scrapper_logs:
+  scrapper_data:
+  postgres_data:
+  price_bot_logs:

@@ -1,0 +1,2 @@
+5 8,12,16 * * * docker compose -f /home/user/gpu-hunter/docker-compose.prod.yml --env-file /home/user/gpu-hunter/.env.prod run --rm scrapper-prod
+5 18 * * * docker exec postgres-prod sh -c "/home/postgres/create_backup.sh"

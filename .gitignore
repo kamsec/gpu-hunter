@@ -1,0 +1,16 @@
+node_modules
+__pycache__
+scrapper/data
+scrapper/logs
+price-bot/logs
+tmp
+
+geckodriver.log
+
+.env
+.env.prod
+
+secrets
+ssh-key
+ssh-key.pub
+*.pem

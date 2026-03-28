@@ -1,0 +1,15 @@
+[Unit]
+Description=gpu-hunter service
+Requires=docker.service
+After=docker.service
+
+[Service]
+User=user
+Group=docker
+WorkingDirectory=/home/user/gpu-hunter
+ExecStart=docker compose -f docker-compose.prod.yml --env-file .env.prod up postgres-prod backend-prod frontend-prod price-bot-prod
+ExecStop=docker compose -f docker-compose.prod.yml down
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

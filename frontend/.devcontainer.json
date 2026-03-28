@@ -1,0 +1,10 @@
+{
+	"workspaceFolder": "/frontend",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"bradlc.vscode-tailwindcss"
+			]
+		}
+	}
+}
